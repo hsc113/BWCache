@@ -1,61 +1,45 @@
 # BWCache: Accelerating Video Diffusion Transformers through Block-Wise Caching
 
+[![arXiv](https://img.shields.io/badge/arXiv-2509.13789-b31b1b.svg)](https://arxiv.org/abs/2509.13789)
+[![ICLR 2026](https://img.shields.io/badge/ICLR-2026-blue.svg)](https://iclr.cc/Conferences/2026)
+[![GitHub](https://img.shields.io/badge/GitHub-BWCache-green?logo=github)](https://github.com/hsc113/BWCache)
 
-BWCache is a training-free method to accelerate DiT-based video generation by dynamically caching and reusing features from DiT blocks across diffusion timesteps. This repository provides the implementation of BWCache adapted from the [VideoSys](https://github.com/NUS-HPC-AI-Lab/VideoSys/tree/v2.0.1) project, supporting multiple video diffusion models including OpenSora, OpenSora-Plan, and Latte.
+This repository contains the official implementation of **BWCache**, a training-free method to accelerate DiT-based video generation by dynamically caching and reusing features from DiT blocks across diffusion timesteps.
+
+This work has been accepted by **ICLR 2026**.
 
 
-## 🎯 Key Features
+## 📰 News
 
-- **Up to 2.24× Speedup**: Achieves significant acceleration across multiple models
-- **Quality Preservation**: Maintains comparable visual quality to baseline models
-- **Multi-Model Support**: Compatible with OpenSora, OpenSora-Plan, and Latte
-- **Plug-and-Play**: Seamlessly integrates into existing DiT-based pipelines
-- **Training-Free**: No additional training or fine-tuning required
+- **2025-09-25**: arXiv preprint released
+- **2026-01-21**: Paper accepted by ICLR 2026
+- **2026-02-27**: Code released
 
-## 🏗️ Architecture
 
-### Core Components
+## 📊 Overview
 
-1. **BWCache Manager** (`videosys/core/bwcache_mgr.py`)
-   - Manages caching configuration and decision logic
-   - Implements similarity threshold-based feature reuse
+![Overview](figs/struct_new3.png)
 
-2. **Adapted Transformers** (`videosys/models/transformers/`)
-   - Modified DiT blocks with caching integration
-   - Supports OpenSora, OpenSora-Plan, and Latte architectures
-
-3. **Pipeline Integration** (`videosys/pipelines/`)
-   - BWCache-enabled pipelines for each supported model
-   - Configurable caching parameters per model
+BWCache dynamically caches and reuses features from DiT blocks across diffusion timesteps. A similarity indicator triggers feature reuse only when the differences between block features at adjacent timesteps fall below a threshold, thereby minimizing redundant computations while maintaining visual fidelity.
 
 
 ## 🛠️ Installation
 
-### Prerequisites
+```bash
+# Clone the repository
+git clone https://github.com/hsc113/BWCache
+cd BWCache
 
-- Python >= 3.10
-- PyTorch >= 1.13 (We recommend to use a >2.0 version)
-- CUDA >= 11.6
-
-We strongly recommend using Anaconda to create a new environment (Python >= 3.10) to run our examples:
-
-```shell
+# Create environment
 conda create -n bwcache python=3.10 -y
 conda activate bwcache
-```
 
-### Setup
-
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd BWCache
-```
-
-2. Install dependencies:
-```bash
+# Install dependencies
 pip install -r requirements.txt
 ```
+
+**Requirements**: Python >= 3.10, PyTorch >= 1.13, CUDA >= 11.6
+
 
 ## 🚀 Usage
 
@@ -92,49 +76,27 @@ video = engine.generate(
 engine.save_video(video, f"./outputs/{prompt}.mp4")
 ```
 
-## 📁 Project Structure
 
-```
-BWCache/
-├── videosys/                    # Main VideoSys adaptation
-│   ├── core/
-│   │   └── bwcache_mgr.py      # BWCache manager implementation
-│   ├── models/
-│   │   └── transformers/       # Adapted DiT models
-│   │       ├── open_sora_transformer_3d.py
-│   │       ├── open_sora_plan_v110_transformer_3d.py
-│   │       └── latte_transformer_3d.py
-│   └── pipelines/              # BWCache-enabled pipelines
-│       ├── open_sora/
-│       ├── open_sora_plan/
-│       └── latte/
-└── eval/                       # Evaluation scripts
-    └── bwcache/
-        ├── experiments/        # Model-specific experiments
-        │   ├── opensora.py     
-        │   ├── opensora_plan.py 
-        │   ├── latte.py        
-        ├── common_metrics/     # Evaluation metrics 
-        └── vbench/             # VBench evaluation tools
-```
+## 📝 TODO
 
-## 🔬 Evaluation
+- [ ] Add Wan 2.1 support
+- [ ] Add HunyuanVideo support
 
-### Running Experiments
 
-Navigate to the evaluation directory and run experiments for specific models:
+## 📝 Citation
 
-```bash
-cd eval/bwcache
+If you find BWCache useful for your research, please consider citing:
 
-# OpenSora evaluation
-python experiments/opensora.py
-
-# OpenSora-Plan evaluation
-python experiments/opensora_plan.py
-
-# Latte evaluation
-python experiments/latte.py
+```bibtex
+@misc{cui2025bwcacheacceleratingvideodiffusion,
+      title={BWCache: Accelerating Video Diffusion Transformers through Block-Wise Caching},
+      author={Hanshuai Cui and Zhiqing Tang and Zhifei Xu and Zhi Yao and Wenyi Zeng and Weijia Jia},
+      year={2025},
+      eprint={2509.13789},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2509.13789},
+}
 ```
 
 
@@ -144,5 +106,5 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 
 ## 🙏 Acknowledgments
-This repository is built based on [VideoSys](https://github.com/NUS-HPC-AI-Lab/VideoSys/tree/v2.0.1), [Diffusers](https://github.com/huggingface/diffusers), [Open-Sora](https://github.com/hpcaitech/Open-Sora), [Open-Sora-Plan](https://github.com/PKU-YuanGroup/Open-Sora-Plan), [Latte](https://github.com/Vchitect/Latte). Thanks for their contributions!
 
+This repository is built based on [VideoSys](https://github.com/NUS-HPC-AI-Lab/VideoSys/tree/v2.0.1), [Diffusers](https://github.com/huggingface/diffusers), [Open-Sora](https://github.com/hpcaitech/Open-Sora), [Open-Sora-Plan](https://github.com/PKU-YuanGroup/Open-Sora-Plan), [Latte](https://github.com/Vchitect/Latte), [Wan 2.1](https://github.com/Wan-AI/Wan), and [HunyuanVideo](https://github.com/Tencent/HunyuanVideo). Thanks for their contributions!
